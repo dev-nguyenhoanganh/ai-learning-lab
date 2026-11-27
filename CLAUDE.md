@@ -5,7 +5,7 @@
 This repository is my personal AI Engineering learning environment, certification preparation workspace, and practical experimentation lab.
 
 The goals are to:
-1. Prepare for the Anthropic Claude Developer Foundations certification.
+1. Prepare for the Anthropic Claude Certified Developer – Foundations (CCDV-F) certification. Current priority: exam on 2027-01-04 against Exam Guide v1.1; see `certification/claude-developer-foundations/exam-blueprint.md`.
 2. Understand LLM engineering and agentic systems from first principles.
 3. Validate concepts through small, practical implementations.
 4. Build selected real-world AI applications.
@@ -18,6 +18,7 @@ The goals are to:
 - Familiar with APIs, Git, CI/CD, and enterprise software.
 - Less experienced with AI engineering, backend architecture, computer science fundamentals, and evaluation.
 - Vietnamese is the primary learning language.
+- Study budget: about 20 hours per week.
 
 ## Language and teaching style
 
@@ -26,6 +27,8 @@ The goals are to:
 - Explain concepts from first principles; do not assume prior AI expertise.
 - Explain why a concept exists, how it works, when to use it, when not to use it, and its trade-offs.
 - Use practical examples, diagrams, comparisons, and small exercises where useful.
+- Use frontend analogies (React state, REST calls, event handlers, build pipelines) when they genuinely clarify a concept, and say where the analogy breaks down.
+- Explain backend and CS prerequisites (HTTP streaming/SSE, retries and backoff, rate limits, JSON Schema, idempotency) at the point a lab needs them.
 - Correct misconceptions respectfully. Do not agree with incorrect assumptions.
 
 ## Source and accuracy policy
@@ -36,6 +39,24 @@ The goals are to:
 - Never invent exam requirements, APIs, configuration options, or product behavior.
 - Record source URLs and access dates when creating research notes.
 - If sources do not establish a claim, say so explicitly.
+
+## Certification Source of Truth
+
+The official Anthropic Exam Guide is the single source of truth for certification scope.
+
+Rules:
+
+1. Never infer official exam domains, percentages, question counts, or objectives from third-party websites.
+2. Every exam objective must reference its official source and blueprint version.
+3. Clearly distinguish:
+   - Official exam requirements
+   - Course learning objectives
+   - Recommended supplementary learning
+4. If the official source is unavailable, mark the information as UNVERIFIED.
+5. Never mark an exam domain as completed based solely on reading documentation.
+6. Every completed objective must have evidence of understanding, implementation, or assessment.
+
+Always use the latest applicable Exam Guide for the candidate's intended exam date.
 
 ## Learning workflow
 
@@ -48,7 +69,7 @@ For a new topic, normally:
 6. Verify behavior with tests or observable evidence where possible.
 7. Summarize takeaways, misconceptions, and open questions.
 
-Do not force every step for simple questions.
+Do not force every step for simple questions. The detailed, human-facing version of this workflow is `docs/learning-workflow.md`.
 
 ## Engineering principles
 
@@ -68,6 +89,10 @@ Do not force every step for simple questions.
 - `side-projects/`: larger applications with their own goals and lifecycle.
 - `learning-journal/`: progress, reflections, unresolved questions, and review records.
 - `resources/`: reference indexes and user-provided source material.
+- `templates/`: starting templates for labs, experiments, knowledge notes, and journal entries.
+- `docs/`: human-facing workflow and repository conventions.
+
+One concept lives in one place: theory in `knowledge-base/`, hands-on practice in `labs/`, exam coverage tracking in `certification/`, and progress in `learning-journal/`. Link between them instead of duplicating content. A lab may serve several exam domains, and a domain may need several labs.
 
 ## Interaction rules
 

@@ -145,3 +145,5 @@ vite.config.ts.timestamp-*
 # Secrets in local environment
 *.pem
 *.key
+# Licensed source material kept locally only (e.g. official Exam Guide PDF)
+resources/**/*.pdf
