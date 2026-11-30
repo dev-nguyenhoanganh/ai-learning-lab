@@ -77,10 +77,10 @@ Gợi ý chọn ví dụ (kiến thức chung): đa dạng, phủ edge case th�
 
 ## Related concepts
 
-- Prompting Craft (#40): system prompt, XML tags, few-shot, output constraints. Wiki: [System Prompts, XML, Few-shot, and Output Constraints](https://github.com/dev-nguyenhoanganh/ai-learning-lab/wiki/System-Prompts-XML-Few-shot-and-Output-Constraints).
+- Prompting Craft (#40): system prompt, XML tags, few-shot, output constraints. Wiki: [2.2 Prompting Craft](https://github.com/dev-nguyenhoanganh/ai-learning-lab/wiki/2.2-Prompting-Craft).
 - [Claude Model Family](claude-model-family.md): đòn bẩy chọn model.
 - [Tokens and Context Window](tokens-and-context-window.md): ví dụ ăn vào ngân sách context.
-- Wiki: [Prompting Modes](https://github.com/dev-nguyenhoanganh/ai-learning-lab/wiki/Prompting-Modes).
+- Wiki: [1.4 Prompting Modes](https://github.com/dev-nguyenhoanganh/ai-learning-lab/wiki/1.4-Prompting-Modes).
 - Exam skill liên quan (giả thuyết): D6.2 (zero/single/multi-shot trong prompt revision), D5.3. Xem `certification/claude-developer-foundations/exam-blueprint.md`.
 
 ## Sources
