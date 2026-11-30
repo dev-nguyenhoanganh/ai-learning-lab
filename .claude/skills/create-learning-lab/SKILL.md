@@ -13,11 +13,11 @@ Before creating files:
 4. Explain the proposed file structure.
 5. Ask for approval before substantial implementation.
 
-A lab should normally include:
-- `README.md` with objectives, prerequisites, setup, run, and expected result.
-- `theory/` for concise conceptual notes.
-- `examples/` for runnable examples.
-- `exercises/` for learner tasks.
-- `experiments/` for observations and failure cases.
+A new lab should normally include (start from `templates/lab/README.md`):
+- `README.md` with objectives, the blueprint skill IDs it serves, prerequisites, setup, run, expected result, and exercises.
+- `src/` for runnable code and tests, created only once there is code.
+- `experiments/` for observation logs and failure cases (use `templates/experiment/README.md`).
+
+Theory belongs in `knowledge-base/`; link to it from the lab README instead of keeping a separate copy. Existing labs that already have `theory/`, `examples/`, or `exercises/` folders keep them until they are actually developed.
 
 Do not create empty filler files or install dependencies without a clear reason.

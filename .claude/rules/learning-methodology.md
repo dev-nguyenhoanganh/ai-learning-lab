@@ -1,6 +1,6 @@
 # Learning Methodology
 
-Apply the repository learning workflow when teaching substantial topics.
+Apply the repository learning workflow (root `CLAUDE.md`, detailed in `docs/learning-workflow.md`) when teaching substantial topics.
 
 - Explain the problem before presenting a solution.
 - Use first-principles explanations and practical analogies.
