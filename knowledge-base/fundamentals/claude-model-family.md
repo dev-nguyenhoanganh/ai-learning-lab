@@ -107,7 +107,7 @@ Minh họa, chưa chạy thật.
 - [Extended Thinking](extended-thinking.md): cơ chế bật thinking, effort, carry-back.
 - [Tokens and Context Window](tokens-and-context-window.md): tokenizer khác nhau giữa thế hệ model.
 - Prompting modes: thêm ví dụ có thể cho phép dùng model rẻ hơn.
-- Wiki: [Models & Reasoning](https://github.com/dev-nguyenhoanganh/ai-learning-lab/wiki/Models-and-Reasoning).
+- Wiki: [1.3 Models & Reasoning](https://github.com/dev-nguyenhoanganh/ai-learning-lab/wiki/1.3-Models-and-Reasoning).
 - Exam skill liên quan (giả thuyết): D5.1, D5.2. Xem `certification/claude-developer-foundations/exam-blueprint.md`.
 
 ## Open questions
