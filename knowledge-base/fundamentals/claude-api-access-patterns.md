@@ -101,7 +101,7 @@ Minh họa, chưa chạy thật.
 - [Tokens and Context Window](tokens-and-context-window.md): `stop_reason` cần kiểm tra cả khi stream.
 - [Extended Thinking](extended-thinking.md): thứ tự event khi stream thinking.
 - Integration resilience (D2.4): xử lý streaming event, retry theo error class.
-- Wiki: [Technical Substrate](https://github.com/dev-nguyenhoanganh/ai-learning-lab/wiki/Technical-Substrate).
+- Wiki: [1.5 Technical Substrate](https://github.com/dev-nguyenhoanganh/ai-learning-lab/wiki/1.5-Technical-Substrate).
 - Exam skill liên quan (giả thuyết): D2.1 (streaming, chọn realtime hay batch), D2.4, D5.3. Xem `certification/claude-developer-foundations/exam-blueprint.md`.
 
 ## Sources
