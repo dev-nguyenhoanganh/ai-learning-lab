@@ -151,6 +151,7 @@ Có những task model phải giữ nhiều ràng buộc cùng lúc, ví dụ bi
 - Context engineering
 - Tool use / agentic loop
 - Prompting với output constraint
+- Lab thực hành: [labs/04-extended-thinking](../../labs/04-extended-thinking/README.md)
 
 ## Open questions
 

@@ -1,0 +1,17 @@
+{
+  "name": "lab-04-extended-thinking",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"src/**/*.test.ts\"",
+    "e1": "node src/e1-response-shape.ts",
+    "e2": "node src/e2-effort-sweep.ts",
+    "e3": "node src/e3-carry-back.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
+}
