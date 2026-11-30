@@ -81,7 +81,7 @@ Minh họa, chưa chạy thật.
 - [Tokens and Context Window](tokens-and-context-window.md)
 - Evaluation design (D4.1): golden set, LLM-as-judge.
 - Structured output và defensive parsing (D6.3).
-- Wiki: [LLM Fundamentals](https://github.com/dev-nguyenhoanganh/ai-learning-lab/wiki/LLM-Fundamentals) (bài 2. How LLMs Behave, Module 1).
+- Wiki: [1.2 How LLMs Behave](https://github.com/dev-nguyenhoanganh/ai-learning-lab/wiki/1.2-How-LLMs-Behave).
 - Exam skill liên quan (giả thuyết): D5.1, D4.1. Xem `certification/claude-developer-foundations/exam-blueprint.md`.
 
 ## Sources

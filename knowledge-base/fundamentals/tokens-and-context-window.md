@@ -75,7 +75,7 @@ Minh họa, chưa chạy thật. `extractText` và `TruncatedOutputError` là h�
 - [Sampling and Non-determinism](sampling-and-non-determinism.md)
 - [Extended Thinking](extended-thinking.md): thinking token cũng ăn vào `max_tokens`.
 - Context engineering (D6.1): compaction, cắt tool output.
-- Wiki: [LLM Fundamentals](https://github.com/dev-nguyenhoanganh/ai-learning-lab/wiki/LLM-Fundamentals) (bài 2. How LLMs Behave, Module 1).
+- Wiki: [1.2 How LLMs Behave](https://github.com/dev-nguyenhoanganh/ai-learning-lab/wiki/1.2-How-LLMs-Behave).
 - Exam skill liên quan (giả thuyết): D5.1, D6.1, D2.1. Xem `certification/claude-developer-foundations/exam-blueprint.md`.
 
 ## Sources
