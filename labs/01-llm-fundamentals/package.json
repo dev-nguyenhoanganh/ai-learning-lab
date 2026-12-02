@@ -1,0 +1,20 @@
+{
+  "name": "lab-01-llm-fundamentals",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"src/**/*.test.ts\"",
+    "e1": "node src/e1-response-anatomy.ts",
+    "e2": "node src/e2-statelessness.ts",
+    "e3": "node src/e3-token-counting.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
+}
