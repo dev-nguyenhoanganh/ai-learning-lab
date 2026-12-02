@@ -1,4 +1,5 @@
 // Test offline: không cần API key. Chạy bằng `npm test`.
+// cspell:ignore BCFEAD AABCDE
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type Anthropic from "@anthropic-ai/sdk";

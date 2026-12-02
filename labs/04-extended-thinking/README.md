@@ -22,7 +22,7 @@ Sau lab, bạn tự chứng minh được (hoặc bác bỏ) bằng dữ liệu:
 1. Khi model suy luận, `content[0]` không phải câu trả lời. Với `display` mặc định, block `thinking` vẫn có mặt nhưng chuỗi `thinking` rỗng.
 2. `effort` thay đổi thinking tokens, latency và độ đúng. Task dễ không được lợi gì khi tăng effort.
 3. Trong tool loop, lượt assistant phải được gửi lại nguyên vẹn. Sửa `signature` thì request bị từ chối.
-4. Lọc theo `type === "thinking"` làm rơi `redacted_thinking`. Điểm này chỉ kiểm bằng test offline, vì Opus 5.5 hầu như không trả `redacted_thinking`.
+4. Lọc theo `type === "thinking"` làm rơi `redacted_thinking`. Điểm này chỉ kiểm bằng test offline, vì lab không có cách chủ động khiến API trả `redacted_thinking`.
 
 ## Prerequisites
 
@@ -43,8 +43,8 @@ Sau lab, bạn tự chứng minh được (hoặc bác bỏ) bằng dữ liệu:
 
 Toàn bộ lý thuyết nằm trong [knowledge-base/fundamentals/extended-thinking.md](../../knowledge-base/fundamentals/extended-thinking.md). Hai điểm cần biết thêm cho lab này, lấy từ tài liệu SDK (`claude-api` skill, tham chiếu SDK `@anthropic-ai/sdk` 1.14.0):
 
-- **Opus 5.5 không tắt được thinking.** `{ type: "disabled" }` và `budget_tokens` đều trả 400, effort là núm điều chỉnh duy nhất, và effort mặc định của model này là `medium`. Vì vậy E2 so sánh các mức effort, không so sánh bật/tắt thinking.
-- **Preserved thinking.** Trên Opus 5.5, `signature` của thinking block gắn với model và với phần hội thoại phía trước nó. Theo tài liệu SDK, việc *bỏ* block từ đầu history có thể được chấp nhận, còn *sửa* block thì bị từ chối. Mức enforcement còn phụ thuộc vào ngày tạo account (từ 2026-08-31). Điều này **chưa khớp hoàn toàn** với câu "bỏ block → 400" trong note, nên E3 (b) là một hypothesis thật: kết quả chạy sẽ quyết định note cần sửa chỗ nào.
+- **Model mặc định là Haiku 5.5, và hành vi `disabled` khác nhau theo model.** Lab mặc định dùng `claude-haiku-5-5` ($0.10 / $0.50 mỗi MTok, so với $4 / $20 của Opus 5.5). Cả hai model đều bật adaptive thinking khi không đặt `thinking`, đều trả 400 với `budget_tokens`, và đều có effort mặc định là `medium`. Khác biệt: Haiku 5.5 **chấp nhận** `{ type: "disabled" }` ở effort `low`/`medium`/`high` (400 ở `xhigh`/`max`), còn Opus 5.5 trả 400 ở **mọi** mức effort. Vì vậy kết quả E1 "disabled" phụ thuộc vào model; chạy lại với `MODEL=claude-opus-5-5` để thấy cả hai phía. E2 so sánh các mức effort vì effort là núm điều chỉnh chính trên cả hai model.
+- **Preserved thinking.** Trên Opus 5.5 và Haiku 5.5, `signature` của thinking block gắn với model và với phần hội thoại phía trước nó. Theo tài liệu SDK, việc *bỏ* block từ đầu history có thể được chấp nhận, còn *sửa* block thì bị từ chối. Mức enforcement còn phụ thuộc vào ngày tạo account (từ 2026-08-31). Điều này **chưa khớp hoàn toàn** với câu "bỏ block → 400" trong note, nên E3 (b) là một hypothesis thật: kết quả chạy sẽ quyết định note cần sửa chỗ nào.
 
 ## Implementation plan
 
@@ -64,7 +64,7 @@ Các quyết định thiết kế:
 
 - **Chấm bằng code, không dùng LLM.** Bài xếp chỗ được kiểm tra bằng cách chạy lại các ràng buộc. Prompt và grader dùng chung một mảng `CONSTRAINTS` nên không thể lệch nhau. Test brute-force xác nhận bài có đúng 1 lời giải.
 - **Không dùng streaming.** `max_tokens: 16000` vẫn an toàn với non-streaming, và lab cần `usage` cuối cùng hơn là từng event. Thứ tự streaming event để lại làm exercise.
-- **Không bật refusal fallback.** Hướng dẫn SDK khuyên bật `fallbacks` cho Opus 5.5 trong production. Lab này cố ý tắt vì fallback sang model khác sẽ làm bẩn số đo. Script in `stop_reason`, nên nếu gặp `refusal` thì bạn thấy ngay.
+- **Không bật refusal fallback.** Haiku 5.5 không có server-side fallback (gửi danh sách `fallbacks` sẽ bị 400). Với Opus 5.5, hướng dẫn SDK khuyên bật `fallbacks` trong production, nhưng lab này cố ý tắt vì fallback sang model khác sẽ làm bẩn số đo. Script in `stop_reason`, nên nếu gặp `refusal` thì bạn thấy ngay.
 - **Tool giả lập.** `get_weather` trả JSON cố định, vì E3 đo hành vi của API chứ không cần dữ liệu thật.
 
 ## Setup
@@ -80,18 +80,18 @@ npm install
 $env:ANTHROPIC_API_KEY = "<your key>"
 ```
 
-Tùy chọn: `$env:MODEL = "claude-sonnet-5-5"` để đổi model, `$env:REPEATS = "3"` để E2 chạy mỗi ô 3 lần.
+Tùy chọn: `$env:MODEL = "claude-opus-5-5"` để đổi model (mặc định `claude-haiku-5-5`), `$env:REPEATS = "3"` để E2 chạy mỗi ô 3 lần.
 
 ## Run
 
 ```powershell
 npm test      # offline, không tốn tiền
-npm run e1    # 3 request (1 request bị 400 thì không sinh output)
+npm run e1    # 3 request (với Opus 5.5, request "disabled" bị 400 nên không sinh output)
 npm run e2    # 6 × REPEATS request
 npm run e3    # 1–3 request lượt đầu + 3 request lượt hai
 ```
 
-Chi phí ước tính: Opus 5.5 tính $4 / $20 cho mỗi MTok input / output (bảng giá cache ngày 2026-11-03 trong SDK skill). Chạy cả 3 thí nghiệm với `REPEATS=1` sinh khoảng vài chục nghìn output token, tức cỡ dưới $1. Con số chính xác hãy lấy từ `usage` mà script in ra.
+Chi phí ước tính (bảng giá cache ngày 2026-11-03 trong SDK skill): Haiku 5.5 tính $0.10 / $0.50 cho mỗi MTok input / output khi prompt ≤ 100K token; Opus 5.5 tính $4 / $20. Chạy cả 3 thí nghiệm với `REPEATS=1` sinh khoảng vài chục nghìn output token, tức cỡ vài cent với Haiku 5.5 và dưới $1 với Opus 5.5. Con số chính xác hãy lấy từ `usage` mà script in ra.
 
 ## Expected result
 
@@ -101,7 +101,7 @@ Dưới đây là kỳ vọng **theo tài liệu**, chưa được kiểm chứn
 |---|---|
 | E1 default | `content[0].type === "thinking"`, `thinkingChars: 0`, có `signature`, `content[0].text` là `undefined` |
 | E1 summarized | `thinkingChars > 0`; `thinking_tokens` cùng bậc với default (chi phí không phụ thuộc `display`) |
-| E1 disabled | `HTTP 400`, message gợi ý dùng `adaptive` + `output_config.effort` |
+| E1 disabled | Haiku 5.5: OK, không có block `thinking`. Opus 5.5: `HTTP 400`, message gợi ý dùng `adaptive` + `output_config.effort` |
 | E2 | thinking tokens và latency tăng dần từ low → high; bài dễ đúng ở mọi mức |
 | E3 (a) | OK, `stop_reason: end_turn` |
 | E3 (c) | `HTTP 400` về `signature` |
@@ -137,4 +137,5 @@ TBD: điền sau khi chạy và trả lời Exercises.
 - https://platform.claude.com/docs/en/build-with-claude/extended-thinking
 - https://platform.claude.com/docs/en/build-with-claude/effort
 - Tài liệu bundled của `claude-api` skill (Claude Code 2.1.330): mục TypeScript README › Extended Thinking, và model migration › Migrating to Claude Opus 5.5 (breaking change 1 và 3). Accessed: 2026-11-30
+- Tài liệu bundled của `claude-api` skill (Claude Code 2.1.334): model migration › Migrating to Claude Haiku 5.5 (thinking on by default, breaking change 1 và 5, effort, safeguards). Accessed: 2026-12-02
 - SDK: `@anthropic-ai/sdk` 1.14.0, `resources/messages/messages.d.ts` (`ThinkingConfigAdaptive`, `OutputConfig`, `OutputTokensDetails`)

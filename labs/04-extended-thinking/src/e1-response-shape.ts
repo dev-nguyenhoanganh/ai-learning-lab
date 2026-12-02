@@ -2,7 +2,7 @@
 // Cùng một prompt, chạy 3 cấu hình:
 //   1. không đặt `display` (xem mặc định của model)
 //   2. display: "summarized"
-//   3. thinking: { type: "disabled" } (Opus 5.5 được ghi là trả 400)
+//   3. thinking: { type: "disabled" } (Haiku 5.5 chấp nhận ở effort high; Opus 5.5 trả 400)
 import Anthropic from "@anthropic-ai/sdk";
 import { client, MODEL, runExperiment, timed } from "./client.ts";
 import { describeBlocks, extractText, thinkingTokens } from "./blocks.ts";

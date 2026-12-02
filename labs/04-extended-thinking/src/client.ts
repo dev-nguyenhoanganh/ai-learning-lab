@@ -1,7 +1,8 @@
 // Client dùng chung và hàm chạy thí nghiệm có báo lỗi dễ hiểu.
 import Anthropic from "@anthropic-ai/sdk";
 
-export const MODEL = process.env.MODEL ?? "claude-opus-5-5";
+// Mặc định Haiku 5.5 cho rẻ. Đặt MODEL=claude-opus-5-5 để so sánh hành vi (xem README › Theory).
+export const MODEL = process.env.MODEL ?? "claude-haiku-5-5";
 
 // new Anthropic() tự đọc credential từ môi trường (ANTHROPIC_API_KEY, ...).
 // Không bao giờ hardcode key trong code.
