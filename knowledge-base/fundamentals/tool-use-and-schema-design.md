@@ -144,6 +144,7 @@ Code thật nên kiểm tra thêm `stop_reason` `max_tokens` / `refusal` trướ
 
 - [Extended Thinking](extended-thinking.md): carry-back thinking block trong tool loop.
 - [Claude API Access Patterns](claude-api-access-patterns.md): streaming tool call.
+- Lab thực hành: [labs/05-tool-use-and-schema-design](../../labs/05-tool-use-and-schema-design/README.md)
 - Wiki: [2.4 Tool-use and Schema Design](https://github.com/dev-nguyenhoanganh/ai-learning-lab/wiki/2.4-Tool-use-and-Schema-Design).
 - Exam skill liên quan (giả thuyết, chưa đối chiếu): các domain về tool use và MCP trong `certification/claude-developer-foundations/exam-blueprint.md`.
 

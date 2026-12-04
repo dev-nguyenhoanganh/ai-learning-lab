@@ -1,0 +1,20 @@
+{
+  "name": "lab-05-tool-use-and-schema-design",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"src/**/*.test.ts\"",
+    "e1": "node src/e1-manual-loop.ts",
+    "e2": "node src/e2-broken-loop.ts",
+    "e3": "node src/e3-schema-selection.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
+}
